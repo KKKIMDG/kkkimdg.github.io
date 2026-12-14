@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>김동건 | Resume</title>
+<meta name="description" content="백엔드 개발자 김동건의 이력서와 포트폴리오. RunBoo와 DeepNews에서 해결한 문제와 검증 기록.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("dg-theme")||"light"}catch{}</script>
+<link rel="stylesheet" href="../site.css"><script src="../site.js" defer></script></head>
+<body id="top"><header class="topbar"><div class="wrap">
+<a class="brand" href="../index.html"><i aria-hidden="true" class="ico terminal"></i>Donggeon<span>.</span></a>
+<nav id="nav"><a href="../index.html">Home</a><a aria-current="page" href="../resume/index.html">Resume</a><a href="../portfolio/index.html">Portfolio</a><a href="https://velog.io/@mexaen/posts">Blog <i aria-hidden="true" class="ico arrow-up-right"></i></a></nav>
+<button id="theme" aria-label="다크 모드" title="다크 모드"><i aria-hidden="true" class="ico moon"></i><i aria-hidden="true" class="ico sun"></i></button>
+<button id="toggle" aria-controls="nav" aria-expanded="false" aria-label="메뉴"><i aria-hidden="true" class="ico menu"></i></button>
+</div></header>
+<main class="wrap resume"><div class="heading doc"><h1>Resume</h1><a download href="kim-donggeon-resume.pdf"><i aria-hidden="true" class="ico download"></i>PDF 다운로드</a></div>
+<div class="cv">
+<aside>
+<div class="identity"><div><h1>김동건</h1><p>Backend Developer</p>
+
+</div></div>
+<section><h2>Education</h2>
+<p><b>한국교통대학교</b>컴퓨터공학과<br><time>2021.02 ~ 2027.02</time><br><small>졸업 예정</small></p>
+<p><b>한국정보교육원</b>Java, Spring, React 기반<br>클라우드 풀스택 개발 과정<br><time>2025.06 ~ 2026.05</time></p>
+</section>
+<section><h2>Certifications</h2>
+<p><b>정보처리기사</b>한국산업인력공단<br><time>2026.06</time></p>
+<p><b>SQL 개발자 (SQLD)</b>한국데이터산업진흥원<br><time>2025.12</time></p>
+<p><b>리눅스마스터 2급</b>한국정보통신진흥협회<br><time>2025.10</time></p>
+</section>
+<section><h2>Skills</h2>
+<p><b>Backend</b>Java, Spring Boot, JPA</p>
+<p><b>Database</b>PostgreSQL, MySQL, Redis</p>
+<p><b>Infrastructure</b>Docker, GitHub Actions,<br>Nginx, AWS EC2</p>
+</section>
+</aside>
+<article>
+<header>
+<address>
+<strong style="grid-column:1/-1">김동건 &nbsp; / &nbsp; Backend Developer</strong>
+
+<b>Email</b><a href="mailto:mexaen@naver.com">mexaen@naver.com</a>
+<b>GitHub</b><a href="https://github.com/KKKIMDG">github.com/KKKIMDG</a>
+<b>Blog</b><a href="https://velog.io/@mexaen/posts">velog.io/@mexaen/posts</a>
+</address>
+</header>
+<section class="intro"><h2>Introduction</h2>
+<h3>팀 프로젝트가 끝난 뒤에도 서비스를 개선하는 개발자</h3>
+<p>프로젝트의 개발 일정은 끝났지만, 직접 만든 서비스를 사용하면서 발견한 문제들은 그대로 두고 싶지 않았습니다.</p>
+<p>러닝 앱의 백엔드를 개발하며 API 구현과 배포 자동화를 경험했고, 프로젝트 종료 후에도 개인적으로 성능과 데이터 정합성을 개선해 왔습니다. Redis 조회 방식을 변경해 후보 100명 기준 로컬 테스트에서 API 응답 시간의 p95 평균을 약 64% 단축했습니다.</p>
+<p>문제를 해결하는 과정에서 새롭게 알게 된 기술과 검증 결과를 블로그에 기록하며, 기술을 선택한 이유와 한계까지 설명할 수 있는 개발자를 지향합니다.</p>
+</section>
+<section><h2>Projects</h2>
+<h3 class="project"><span>RunBoo | 러닝 코스 공유와 고스트 러닝</span><a href="https://github.com/KKKIMDG/RunBoo">GitHub</a></h3>
+<p class="meta">백엔드 개발 및 배포 · 4인 팀 | 2025.11 ~ 2026.01 | 개인 개선 2026.10 ~ 현재</p>
+<p class="stack">Java 21, Spring Boot 3.3.6, JPA, PostgreSQL, Redis 7, React Native, TypeScript, AWS EC2, Nginx</p>
+<p class="overview">공유 코스를 따라 달리고 주변 러너를 지도에서 찾는 앱. 코스, 친구, 주변 러너 조회와 월간 AI 분석 API 개발. GitHub Actions로 Docker 이미지 빌드와 AWS EC2 배포 자동화.</p>
+<ul>
+<li><strong>[앱 종료 후 위치 노출 개선]</strong> 다른 러너가 위치를 보낼 때마다 공유 GEO 키의 TTL이 연장돼 앱 종료 10분 뒤에도 위치가 남는 문제 발견. 위치를 보낸 러너의 하트비트 TTL만 갱신하고, 주변 조회 시 하트비트가 만료된 러너는 응답에서 제외한 뒤 GEO에서도 삭제하도록 변경. <a class="reading" href="https://velog.io/@mexaen/하트비트와-Redis-TTL" aria-label="앱 종료 후 위치 노출 개선 블로그 글">[블로그]</a></li>
+<li><strong>[하트비트 조회 최적화]</strong> 후보별 EXISTS 순차 호출을 MGET으로 바꾸고, 응답을 요청 순서대로 러너 ID와 매칭해 만료된 후보 제외. 후보 100명 기준 확인 명령 100회 → 1회, 로컬 순차 HTTP 테스트 두 라운드의 API p95 평균 32.6ms → 11.6ms로 약 64% 단축. <a class="reading" href="https://velog.io/@mexaen/Redis는-키를-100개-읽는데-MGET은-왜-더-빠를까" aria-label="하트비트 조회 최적화 블로그 글">[블로그]</a></li>
+<li><strong>[PostgreSQL 반복 조회 개선]</strong> 개별 findById() 대신 findAllById()로 일괄 조회하고 ID별 Map으로 프로필과 Redis 좌표를 결합. 러너 100명 기준 Repository 호출 100회 → 1회(단위 테스트), 배포 환경에서 2명 조회 시 SQL 1회 확인. <a class="reading" href="https://velog.io/@mexaen/findById를-반복-호출하면-어떤-SQL이-나갈까" aria-label="PostgreSQL 반복 조회 개선 블로그 글">[블로그]</a></li>
+<li><strong>[AI 분석 중복 실행 방지]</strong> 무료 이용권 1회로 동시 요청 2건이 모두 분석을 실행하는 문제 재현. 사용자 행에 비관적 락을 걸어 첫 요청의 차감 후 다음 요청이 잔여 0회를 읽고 AI 호출 전에 종료하도록 변경. PostgreSQL 통합 테스트에서 분석 호출 2회 → 1회 확인. <a class="reading" href="https://velog.io/@mexaen/무료-이용권은-1회인데-왜-AI-분석은-두-번-실행됐을까" aria-label="AI 분석 중복 실행 방지 블로그 글">[블로그]</a></li>
+</ul>
+</section>
+<section>
+<h3 class="project"><span>DeepNews | 뉴스 분석과 추천을 위한 Chrome 확장 프로그램</span><a href="https://github.com/KKKIMDG/DeepNews">GitHub</a></h3>
+<p class="meta">백엔드 개발 및 Chrome 확장 프로그램 연동 · 4인 팀 | 2026.04 ~ 2026.11</p>
+<p class="stack">Python, FastAPI, PostgreSQL, JavaScript, Chrome Extensions</p>
+<p class="overview">읽고 있는 기사의 요약과 광고성 여부를 보여주고 관련 뉴스를 추천하는 졸업 프로젝트. 서버가 기사 URL을 다시 요청하는 대신 확장 프로그램이 추출한 본문을 FastAPI로 전달하도록 변경.</p>
+<ul>
+<li><strong>[크롤링 반복 요청 방지]</strong> 중복 기사만 나오면 목표 건수를 채우지 못해 검색이 반복될 수 있어, 새 URL이 없는 페이지에서 수집을 중단하고 검색 범위도 제한. 동일한 결과가 반복될 때 요청 2회 후 종료하는지, 본문 추출이 모두 실패하면 DB 저장을 건너뛰는지 확인하는 단위 테스트 작성. <a class="reading" href="https://github.com/KKKIMDG/DeepNews/commit/7c7861ce867e4a6fc25f6bbcb83553fc62ffa5d4" aria-label="크롤링 종료 조건과 단위 테스트">[코드]</a></li>
+<li><strong>[기사 덮어쓰기 방지]</strong> 초기 구현에서 같은 URL의 저장 본문과 브라우저가 보낸 본문이 다르면 409 Conflict를 반환하고 분석과 저장을 중단. 단위 테스트로 저장 메서드 미호출 검증. <a class="reading" href="https://github.com/KKKIMDG/DeepNews/commit/0f52dfd638f0fa05ef9102e7ac464846772964cd" aria-label="기사 본문 검증 초기 구현과 단위 테스트">[코드]</a></li>
+</ul>
+</section>
+<section>
+<h3 class="project"><span>MediCon | 환자 관리와 진료 예약을 위한 병원 관리 시스템</span><a href="https://github.com/LeeHuSeong/MediCon">GitHub</a></h3>
+<p class="meta">백엔드 개발 및 JavaFX 화면 연동 · 3인 팀 | 2025.07 ~ 2025.08</p>
+<p class="stack">Java 21, Spring Boot 3.5.4, JavaFX, Firebase Authentication, Cloud Firestore</p>
+<p class="overview">의료진이 환자 정보를 관리하고 환자가 진료를 예약하거나 기록을 조회하는 데스크톱 앱. JavaFX 화면을 Spring Boot API와 연결하고 Firebase 인증 UID를 Firestore 문서 ID로 사용해 환자 정보를 직접 조회하도록 변경.</p>
+</section>
+</article>
+</div></main>
+<footer class="wrap">© 2026 Donggeon Kim<a href="#top">맨 위로 <i aria-hidden="true" class="ico arrow-up"></i></a></footer></body></html>
